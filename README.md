@@ -1,9 +1,9 @@
 
 # Artificial Intelligence Algorithms
 
-Python implementations of classical artificial intelligence algorithms, developed for **CS480 — Introduction to Artificial Intelligence** at **Old Dominion University**.
+Python implementations of artificial intelligence and machine learning algorithms, developed for **CS480 — Introduction to Artificial Intelligence** at **Old Dominion University**.
 
-This repository explores how different AI search strategies solve puzzles, optimize objective functions, satisfy constraints, and make decisions in competitive environments. Each project includes its own implementation and documentation.
+This repository explores how different AI search strategies solve puzzles, optimize objective functions, satisfy constraints, and make decisions in competitive environments, and learn to classify handwritten digits. Each project includes its own implementation and documentation.
 
 ## Projects
 
@@ -14,6 +14,7 @@ This repository explores how different AI search strategies solve puzzles, optim
 | Local Search | Hill Climbing, Steepest-Descent Hill Climbing | Eggholder Function, N-Queens |
 | Adversarial Search | Minimax, Alpha-Beta Pruning | Othello (Reversi) |
 | Constraint Satisfaction | Naïve Backtracking, MRV, LCV, Forward Checking | Sudoku |
+| Learning Agents | Multilayer Perceptron (MLP), PCA | Handwritten Digit Recognition |
 
 ---
 
@@ -351,6 +352,60 @@ See the Constraint Satisfaction README for implementation details and additional
 
 ---
 
+## 6. Learning Agents — Handwritten Digit Recognition
+
+[Explore project](./Learning-Agents/)
+
+Implements supervised learning with a multilayer perceptron using 1,797 handwritten digit images from the UCI Optical Recognition of Handwritten Digits dataset. Each 32 × 32 binary image is flattened into 1,024 features, with one-hot encoded targets for digits 0–9.
+
+### Neural Network
+
+- One hidden layer with 10, 100, or 500 nodes
+- ReLU hidden activation, softmax output, Adam optimizer
+- Stratified training, validation, and testing split (1,257 / 270 / 270 samples)
+- Fixed random state of 42
+
+| Hidden Nodes | Training Accuracy | Validation Accuracy | Testing Accuracy | Iterations |
+|---:|---:|---:|---:|---:|
+| 10 | 100.00% | 96.30% | 95.93% | 203 |
+| 100 | 100.00% | 97.04% | 98.15% | 74 |
+| 500 | 100.00% | 97.04% | 98.52% | 51 |
+
+The 500-node network achieved the highest observed testing accuracy. The 100-node network achieved comparable performance with approximately one-fifth as many trainable parameters.
+
+### Bonus: Principal Component Analysis (PCA)
+
+PCA was fitted only on training data, then applied to validation and testing data. All configurations used 100 hidden nodes.
+
+| Features | Feature Reduction | Explained Variance | Validation Accuracy | Testing Accuracy |
+|---:|---:|---:|---:|---:|
+| 1,024 (baseline) | 0.00% | 100.00% | 97.04% | 98.15% |
+| 32 | 96.88% | 72.28% | 96.67% | 98.15% |
+| 64 | 93.75% | 80.04% | 96.30% | 98.15% |
+| 128 | 87.50% | 86.81% | 97.41% | 97.41% |
+
+The 32-component configuration maintained baseline testing accuracy while reducing input dimensionality by 96.88%. These results are based on one fixed dataset split; execution time and statistical significance were not evaluated.
+
+### Sample Predictions
+
+![Handwritten digit predictions](./Learning-Agents/results/sample_predictions.png)
+
+### Run
+
+```bash
+cd Learning-Agents
+python3 -m venv venv
+source venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 encode.py
+python3 train.py
+python3 feature_reduction.py
+```
+
+See the Learning Agents README and PDF analysis for further details.
+
+---
+
 ## Repository Structure
 
 ```text
@@ -370,11 +425,17 @@ AI-Algorithms/
 ├── Adversarial-Search/
 │   └── ... Othello, Minimax, Alpha-Beta, Tkinter
 │
-└── Constraint-Satisfaction/
+├── Constraint-Satisfaction/
+│   └── ... Sudoku, MRV, LCV, Forward Checking
+│
+└── Learning-Agents/
     ├── README.md
-    ├── sudoku.py
-    ├── smart_sudoku.py
-    └── benchmark.py
+    ├── encode.py
+    ├── train.py
+    ├── feature_reduction.py
+    ├── requirements.txt
+    ├── data/
+    └── results/
 ```
 
 ---
@@ -393,6 +454,7 @@ cd AI-Algorithms
 - Python 3
 - Matplotlib for Local Search visualizations
 - Tkinter for the Othello graphical interface
+- NumPy, Scikit-learn, and Matplotlib for Learning Agents
 
 The Uninformed Search, Informed Search, and Constraint Satisfaction implementations use Python's standard library.
 
@@ -423,6 +485,11 @@ This repository explores the following artificial intelligence concepts:
 - Search-space reduction
 - Performance benchmarking and algorithm comparison
 - Automated testing and experimental analysis
+- Supervised learning and multilayer perceptrons
+- One-hot encoding and stratified dataset splitting
+- Neural network architecture and classification accuracy
+- Principal Component Analysis (PCA) and dimensionality reduction
+- Data leakage prevention and generalization
 
 ---
 
