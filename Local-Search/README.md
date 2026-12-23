@@ -15,9 +15,9 @@ Both problems demonstrate how local search algorithms improve an initial solutio
 
 Minimize the Eggholder function:
 
-\[
+```math
 f(x,y)=-(y+47)\sin\left(\sqrt{\left|\frac{x}{2}+y+47\right|}\right)-x\sin\left(\sqrt{|x-(y+47)|}\right)
-\]
+```
 
 where x and y are constrained to the interval [-512, 512].
 

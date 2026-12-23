@@ -1,4 +1,3 @@
-
 # Artificial Intelligence Algorithms
 
 Python implementations of artificial intelligence and machine learning algorithms, developed for **CS480 — Introduction to Artificial Intelligence** at **Old Dominion University**.
@@ -56,9 +55,9 @@ Applies heuristic-guided search to the 24-puzzle, comparing two algorithms and t
 
 Prioritizes states using the evaluation function:
 
-\[
+```math
 f(n) = g(n) + h(n)
-\]
+```
 
 Where:
 - `g(n)` represents the cost from the initial state.
@@ -98,9 +97,9 @@ The Eggholder function is a nonlinear optimization problem with numerous local m
 
 The objective is to minimize the function over the domain:
 
-\[
+```math
 -512 \leq x,y \leq 512
-\]
+```
 
 In 100 runs from randomized starting positions, the best observed objective value was **−959.628317**, close to the known global minimum of approximately **−959.640663**.
 
@@ -502,8 +501,3 @@ Old Dominion University
 
 [Portfolio](https://jakekantor.io) | [GitHub](https://github.com/kantorkid)
 
----
-
-## License
-
-No license has been specified for this repository.

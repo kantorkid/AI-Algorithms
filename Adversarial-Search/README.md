@@ -76,9 +76,9 @@ The AI uses a balanced heuristic consisting of four components:
 
 The heuristic evaluates nonterminal board positions using:
 
-\[
+```math
 H(s,p) = 10D + 10P + 10F + 10M
-\]
+```
 
 Minimax searches possible future moves while assuming the opponent will make the strongest available response.
 

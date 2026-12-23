@@ -32,9 +32,9 @@ The AI uses four evaluation components:
 
 The combined heuristic is:
 
-\[
+```math
 H(s,p) = 10D + 10P + 10F + 10M
-\]
+```
 
 Each component is normalized to a range between -100 and +100. Equal weights provide a balanced starting point rather than emphasizing only disk count or positional control.
 
@@ -58,9 +58,9 @@ Alpha represents the best score guaranteed to the maximizing player, while beta 
 
 A branch can be pruned when:
 
-\[
+```math
 \alpha \geq \beta
-\]
+```
 
 Alpha-Beta Pruning preserves the Minimax result while potentially reducing the number of positions evaluated.
 
